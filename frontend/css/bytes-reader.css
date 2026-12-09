@@ -1,0 +1,120 @@
+/* ==========================================================================
+   OurStory — Byte Focus Reader Modal & Byte Add/Edit Modal
+   ========================================================================== */
+
+.reader-nav-group,
+.reader-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.reader-position {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-left: 0.35rem;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.1rem;
+  padding: 0 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn-copy:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.reader-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 224, 205, 0.22) transparent;
+}
+
+.reader-body {
+  padding: 2rem 2.2rem 2.3rem;
+}
+
+.reader-date {
+  margin: 0 0 0.62rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.reader-hook {
+  margin: 0 0 1.05rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.1vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.14;
+  color: var(--text-primary);
+}
+
+.reader-short-byte {
+  margin: 0 0 1.55rem;
+  font-size: 1.05rem;
+  line-height: 1.68;
+  color: var(--text-primary);
+}
+
+.reader-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.modal-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.modal-choice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.modal-choice-pill:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.modal-choice-pill.is-active {
+  background: var(--accent-gold-soft);
+  border-color: rgba(212, 154, 82, 0.65);
+  color: #f4dec0;
+}
+
+@media (max-width: 680px) {
+  .reader-body {
+    padding: 1.25rem 1.2rem 1.7rem;
+  }
+}

@@ -1,0 +1,323 @@
+/* ==========================================================================
+   OurStory — NoteMaker Sidebar Tag Tree (Drag & Drop) & Hierarchical Notes Tree
+   ========================================================================== */
+
+.nm-mini-tree {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nm-mini-tree.drop-over-root {
+  background: rgba(212, 154, 82, 0.08);
+  border-color: var(--accent-gold-border);
+}
+
+.nm-mini-tree-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.nm-mini-tree-root-drop {
+  width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0.38rem 0.65rem;
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.nm-mini-tree-root-drop.is-over {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-text);
+}
+
+.nm-mini-tree-node {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nm-mini-tree-children {
+  margin-left: 0.85rem;
+  padding-left: 0.55rem;
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.2rem;
+}
+
+.nm-mini-tree-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.36rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: grab;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform 100ms ease;
+}
+
+.nm-mini-tree-item:hover {
+  background: rgba(236, 224, 205, 0.05);
+}
+
+.nm-mini-tree-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nm-mini-tree-label:hover {
+  color: var(--accent-gold-text);
+}
+
+.nm-mini-tree-empty {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+/* Drag & Drop Indicators */
+.nm-mini-tree-item.dragging {
+  opacity: 0.4;
+  border-style: dashed;
+  border-color: var(--accent-gold);
+}
+
+.nm-mini-tree-item.drop-over {
+  background: rgba(212, 154, 82, 0.16);
+  border-color: var(--accent-gold);
+}
+
+.nm-mini-tree-item.drop-before::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: var(--radius-pill);
+  z-index: 5;
+}
+
+.nm-mini-tree-item.drop-after::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-gold);
+  border-radius: var(--radius-pill);
+  z-index: 5;
+}
+
+/* Sidebar Tag Status Accents (harmonized with warm archival dark theme) */
+.nm-mini-tree-item.tag-color-green {
+  background: rgba(52, 184, 137, 0.15);
+  border-color: rgba(52, 184, 137, 0.28);
+  border-left: 3.5px solid var(--status-green);
+}
+
+.nm-mini-tree-item.tag-color-green:hover {
+  background: rgba(52, 184, 137, 0.23);
+}
+
+.nm-mini-tree-item.tag-color-blue {
+  background: rgba(91, 156, 246, 0.15);
+  border-color: rgba(91, 156, 246, 0.28);
+  border-left: 3.5px solid var(--status-blue);
+}
+
+.nm-mini-tree-item.tag-color-blue:hover {
+  background: rgba(91, 156, 246, 0.23);
+}
+
+.nm-mini-tree-item.tag-color-purple {
+  background: rgba(167, 139, 250, 0.15);
+  border-color: rgba(167, 139, 250, 0.28);
+  border-left: 3.5px solid var(--status-purple);
+}
+
+.nm-mini-tree-item.tag-color-purple:hover {
+  background: rgba(167, 139, 250, 0.23);
+}
+
+.nm-mini-tree-item.tag-color-amber {
+  background: rgba(240, 169, 67, 0.16);
+  border-color: rgba(240, 169, 67, 0.3);
+  border-left: 3.5px solid var(--status-amber);
+}
+
+.nm-mini-tree-item.tag-color-amber:hover {
+  background: rgba(240, 169, 67, 0.24);
+}
+
+.nm-mini-tree-item.tag-color-red {
+  background: rgba(224, 93, 93, 0.16);
+  border-color: rgba(224, 93, 93, 0.3);
+  border-left: 3.5px solid var(--status-red);
+}
+
+.nm-mini-tree-item.tag-color-red:hover {
+  background: rgba(224, 93, 93, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   Hierarchical Notes Tree View (H1–H4 Assorted Output)
+   -------------------------------------------------------------------------- */
+.nm-notes-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.nm-tree-node {
+  margin-left: 1.1rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border-subtle);
+  margin-bottom: 0.45rem;
+}
+
+.nm-notes-tree > .nm-tree-node {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+.nm-tree-tag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  margin-bottom: 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nm-tree-tag-header:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-medium);
+}
+
+.nm-tree-tag-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.nm-tree-chevron {
+  display: inline-block;
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  transition: transform var(--transition-fast);
+}
+
+.nm-tree-node.is-collapsed > .nm-tree-tag-header .nm-tree-chevron {
+  transform: rotate(-90deg);
+}
+
+.nm-tree-tag-name {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nm-tree-tag-node-depth-2 > .nm-tree-tag-header .nm-tree-tag-name {
+  font-size: 1.12rem;
+  color: var(--accent-gold-text);
+}
+
+.nm-tree-tag-node-depth-3 > .nm-tree-tag-header .nm-tree-tag-name,
+.nm-tree-tag-node-depth-4 > .nm-tree-tag-header .nm-tree-tag-name {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.nm-tree-tag-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.nm-tree-node.is-collapsed > .nm-tree-paragraphs,
+.nm-tree-node.is-collapsed > .nm-tree-children {
+  display: none;
+}
+
+.nm-tree-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.nm-tree-paragraph {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nm-tree-paragraph:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+@keyframes nmHighlightGlow {
+  0% {
+    background: rgba(212, 154, 82, 0.28);
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(212, 154, 82, 0.22);
+  }
+  100% {
+    background: var(--bg-inset);
+    border-color: var(--border-subtle);
+    box-shadow: none;
+  }
+}
+
+.nm-tree-tag-header.is-highlighted {
+  animation: nmHighlightGlow 1.9s ease-out;
+}

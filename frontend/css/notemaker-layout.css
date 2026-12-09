@@ -1,0 +1,482 @@
+/* ==========================================================================
+   OurStory — NoteMaker Explorer, Workspace Banner & Split Panel Layout
+   Styled in the unified warm archival dark aesthetic.
+   ========================================================================== */
+
+.nm-section {
+  padding: 1.5rem 0 4rem;
+}
+
+/* Explorer Toolbar & Breadcrumbs */
+.nm-explorer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.nm-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.nm-crumb-item {
+  background: none;
+  border: none;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: inherit;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nm-crumb-item:hover {
+  color: var(--accent-gold);
+  background: rgba(212, 154, 82, 0.08);
+}
+
+.nm-crumb-sep {
+  color: var(--text-muted);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.nm-crumb-current {
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 0.2rem 0.4rem;
+}
+
+.nm-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Surface Cards */
+.nm-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-card);
+}
+
+.nm-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.nm-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nm-card-subtitle {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* Folders Grid */
+.nm-folders-section {
+  margin-bottom: 1.5rem;
+}
+
+.nm-folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.nm-folder-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.4rem 1rem 1.15rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.nm-folder-card:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-gold-border);
+  transform: translateY(-2px);
+}
+
+.nm-folder-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.nm-folder-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.35;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.4em;
+}
+
+.nm-folder-actions {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.18rem;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 16, 14, 0.92);
+  border: 1px solid var(--border-subtle);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.nm-folder-card:hover .nm-folder-actions,
+.nm-folder-card:focus-within .nm-folder-actions {
+  opacity: 1;
+}
+
+/* Projects / Chapters Table */
+.nm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.nm-projects-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.nm-projects-table th {
+  padding: 0.78rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-medium);
+  background: var(--bg-inset);
+}
+
+.nm-projects-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.nm-projects-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nm-project-row {
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.nm-project-row:hover {
+  background: var(--bg-surface-hover);
+}
+
+.nm-project-name {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nm-project-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.nm-mini-progress-track {
+  display: inline-block;
+  width: 72px;
+  height: 5px;
+  background: rgba(236, 224, 205, 0.1);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.nm-mini-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--status-green);
+  border-radius: var(--radius-pill);
+}
+
+.nm-project-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.nm-col-right {
+  text-align: right;
+}
+
+.nm-table-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0.65;
+  transition: opacity var(--transition-fast);
+}
+
+.nm-project-row:hover .nm-table-actions,
+.nm-project-row:focus-within .nm-table-actions {
+  opacity: 1;
+}
+
+/* Workspace Banner & Segmented Control */
+.nm-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.nm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.nm-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--accent-gold);
+  opacity: 0.65;
+}
+
+.nm-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.nm-banner-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.nm-banner-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.nm-banner-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.nm-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.nm-seg-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.34rem 0.82rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.79rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.nm-seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.nm-seg-btn.is-active {
+  background: var(--bg-elevated);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.nm-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.34rem 0.8rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+.nm-progress-track {
+  width: 112px;
+  height: 6px;
+  background: rgba(236, 224, 205, 0.1);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.nm-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--status-green);
+  border-radius: var(--radius-pill);
+  transition: width 260ms ease;
+}
+
+.nm-progress-text {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--status-green);
+  white-space: nowrap;
+}
+
+.nm-progress-text.is-empty {
+  color: var(--text-muted);
+}
+
+/* Workspace Split Layout */
+.nm-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4rem;
+  width: 100%;
+}
+
+.nm-sidebar {
+  flex: 0 0 330px;
+  position: sticky;
+  top: 5.5rem;
+  max-height: calc(100vh - 6.75rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(236, 224, 205, 0.2) transparent;
+}
+
+.nm-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.nm-sidebar-search-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.nm-sidebar-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.nm-sidebar-search {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.5rem 2.15rem;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+}
+
+.nm-sidebar-search:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+@media (max-width: 960px) {
+  .nm-split {
+    flex-direction: column;
+  }
+
+  .nm-sidebar {
+    position: static;
+    width: 100%;
+    flex: none;
+    max-height: none;
+  }
+}

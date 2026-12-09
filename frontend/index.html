@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OurStory — Indian History Notes &amp; Bytes</title>
+  <meta name="description" content="Unified Indian history studio combining hierarchical chapter note-taking and sortable history bytes." />
+  <meta name="theme-color" content="#12100E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/bytes-controls.css" />
+  <link rel="stylesheet" href="css/bytes-cards.css" />
+  <link rel="stylesheet" href="css/bytes-reader.css" />
+  <link rel="stylesheet" href="css/notemaker-layout.css" />
+  <link rel="stylesheet" href="css/notemaker-tree.css" />
+  <link rel="stylesheet" href="css/notemaker-views.css" />
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#notemaker" class="brand" id="brand-reset" aria-label="OurStory Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-copy">
+            <span class="brand-title">OurStory</span>
+            <span class="brand-subtitle">Indian History · Notes &amp; Bytes</span>
+          </span>
+        </a>
+
+        <nav class="tab-switcher" role="tablist" aria-label="Primary workspaces">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            id="tab-notemaker-btn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="notemaker-view"
+          >
+            <span>NoteMaker</span>
+            <span class="tab-count" id="tab-notemaker-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-bytes-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="bytes-view"
+          >
+            <span>Bytes</span>
+            <span class="tab-count" id="tab-bytes-count">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <!-- NoteMaker Header Actions -->
+        <div class="header-action-group" id="nm-header-actions">
+          <div class="search-wrap" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="nm-search-input"
+              class="search-input"
+              placeholder="Search chapters &amp; folders..."
+              aria-label="Search in NoteMaker"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <!-- Bytes Header Actions -->
+        <div class="header-action-group" id="bytes-header-actions" hidden>
+          <div class="search-wrap" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="bytes-search-input"
+              class="search-input"
+              placeholder="Search bytes..."
+              aria-label="Search history bytes"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="bytes-add-btn" title="Add a new history byte">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Byte</span>
+          </button>
+
+          <button type="button" class="btn btn-soft" id="bytes-random-btn" title="Open a random history byte">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+            <span>Pull a Thread</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         TAB 1: NOTEMAKER (Hierarchical Chapter Note-Taking)
+         =================================================================== -->
+    <div id="notemaker-view" role="tabpanel" aria-labelledby="tab-notemaker-btn">
+      <!-- Explorer View (Folders + Projects) -->
+      <div id="nm-explorer-view">
+        <section class="hero">
+          <div class="container hero-inner">
+            <div class="hero-text">
+              <p class="eyebrow">Workspace 01 · Hierarchical Chapter Notes</p>
+              <h1>Import chapters, assort paragraphs, build structured notes.</h1>
+              <p class="hero-lead">
+                Organize chapters into nested folders, split raw text into paragraphs, tag them across a 4-level hierarchy, and export clean Markdown outlines.
+              </p>
+            </div>
+            <div class="hero-stats" id="nm-explorer-stats" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="nm-section" aria-label="Folders and chapters explorer">
+          <div class="container">
+            <div class="nm-explorer-toolbar">
+              <nav class="nm-breadcrumbs" id="nm-breadcrumbs" aria-label="Folder navigation"></nav>
+              <div class="nm-toolbar-actions">
+                <button type="button" class="btn" id="nm-btn-new-folder">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 10v6" />
+                    <path d="M9 13h6" />
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                  </svg>
+                  <span>New Folder</span>
+                </button>
+                <button type="button" class="btn btn-primary" id="nm-btn-new-project">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>New Chapter</span>
+                </button>
+              </div>
+            </div>
+
+            <section class="nm-card nm-folders-section" id="nm-folders-section" hidden>
+              <p class="nm-card-subtitle">Folders</p>
+              <div class="nm-folders-grid" id="nm-folders-grid"></div>
+            </section>
+
+            <section class="nm-card" id="nm-projects-section" hidden>
+              <p class="nm-card-subtitle">Chapters</p>
+              <div class="nm-table-wrap">
+                <table class="nm-projects-table">
+                  <thead>
+                    <tr>
+                      <th>Chapter Name</th>
+                      <th>Progress</th>
+                      <th>Created</th>
+                      <th class="nm-col-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nm-projects-tbody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <div class="empty-state" id="nm-explorer-empty" hidden>
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+                </svg>
+              </div>
+              <h3 id="nm-explorer-empty-title">This folder is empty</h3>
+              <p id="nm-explorer-empty-desc">Create a folder or add a chapter to start importing paragraphs and building hierarchical notes.</p>
+              <button type="button" class="btn btn-primary" id="nm-explorer-empty-btn">New Chapter</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Active Project Workspace -->
+      <div id="nm-workspace-view" hidden>
+        <section class="nm-section">
+          <div class="container nm-workspace">
+            <!-- Chapter Banner -->
+            <div class="nm-banner">
+              <div class="nm-banner-left">
+                <button type="button" class="btn btn-icon" id="nm-btn-back" title="Back to Chapters" aria-label="Back to Chapters">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                </button>
+                <div class="nm-banner-title-wrap">
+                  <h2 class="nm-banner-title" id="nm-project-title">Chapter</h2>
+                </div>
+              </div>
+
+              <div class="nm-banner-right">
+                <div class="nm-segmented" role="group" aria-label="Chapter view mode">
+                  <button type="button" class="nm-seg-btn is-active" id="nm-toggle-paragraphs">Paragraphs</button>
+                  <button type="button" class="nm-seg-btn" id="nm-toggle-notes">Notes Tree</button>
+                </div>
+
+                <button type="button" class="btn btn-soft btn-sm" id="nm-toggle-untagged" title="Show only untagged paragraphs">Untagged Only</button>
+
+                <button type="button" class="btn btn-soft btn-sm" id="nm-btn-jump-bookmark" hidden title="Jump to bookmarked paragraph">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                  </svg>
+                  <span>Bookmark</span>
+                </button>
+
+                <div class="nm-progress-pill" aria-live="polite">
+                  <div class="nm-progress-track">
+                    <div class="nm-progress-fill" id="nm-completion-bar"></div>
+                  </div>
+                  <span class="nm-progress-text" id="nm-completion-text">0 / 0 tagged (0%)</span>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-sm" id="nm-btn-import" title="Import chapter text or file">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span>Import Chapter</span>
+                </button>
+
+                <button type="button" class="btn btn-sm" id="nm-btn-add-para" title="Add a single paragraph">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  <span>Paragraph</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Two-Column Workspace -->
+            <div class="nm-split">
+              <!-- Sidebar Tag Hierarchy -->
+              <aside class="nm-sidebar nm-card" aria-label="Tag hierarchy">
+                <div class="nm-card-header">
+                  <h3 class="nm-card-title">Tags</h3>
+                  <button type="button" class="btn btn-soft btn-sm" id="nm-btn-add-root-tag">+ Add Tag</button>
+                </div>
+
+                <div class="nm-sidebar-search-wrap">
+                  <span class="nm-sidebar-search-icon" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                  </span>
+                  <input
+                    type="search"
+                    id="nm-sidebar-tag-search"
+                    class="nm-sidebar-search"
+                    placeholder="Filter tags..."
+                    aria-label="Filter sidebar tags"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="nm-mini-tree-root-drop" id="nm-tag-root-drop" hidden>
+                  Drop here to move tag to top level
+                </div>
+
+                <div class="nm-mini-tree" id="nm-tag-tree"></div>
+              </aside>
+
+              <!-- Main Workspace Area -->
+              <div class="nm-main">
+                <!-- Single Paragraph Focus View -->
+                <div id="nm-view-focus" hidden>
+                  <section class="nm-card nm-focus-card">
+                    <div class="nm-focus-topbar">
+                      <div class="nm-focus-nav">
+                        <button type="button" class="icon-btn" id="nm-focus-prev" title="Previous paragraph (Left arrow)" aria-label="Previous paragraph">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                        </button>
+                        <span class="nm-focus-pos" id="nm-focus-pos">1 / 1</span>
+                        <button type="button" class="icon-btn" id="nm-focus-next" title="Next paragraph (Right arrow)" aria-label="Next paragraph">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                        </button>
+                      </div>
+
+                      <div class="nm-focus-right">
+                        <div class="nm-para-tags" id="nm-focus-tags"></div>
+
+                        <div class="nm-dropdown" id="nm-focus-tag-dropdown">
+                          <button type="button" class="btn btn-soft btn-sm" id="nm-focus-tag-btn" title="Assign tags">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+                              <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+                            </svg>
+                            <span>Tags</span>
+                          </button>
+                          <div class="nm-dropdown-menu" id="nm-focus-tag-menu"></div>
+                        </div>
+
+                        <button type="button" class="icon-btn" id="nm-focus-close" title="Close Focus View (Esc)" aria-label="Close focus view">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="nm-focus-body">
+                      <p class="nm-focus-text" id="nm-focus-text"></p>
+                    </div>
+
+                    <div class="nm-focus-hint">
+                      Use Left / Right arrows to step through paragraphs · Esc to return
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Paragraphs List View -->
+                <div id="nm-view-paragraphs">
+                  <section class="nm-card">
+                    <div class="nm-card-header">
+                      <div>
+                        <h3 class="nm-card-title">Paragraphs</h3>
+                      </div>
+                      <div class="nm-para-header-actions">
+                        <span class="results-count" id="nm-para-count-label"></span>
+                        <button type="button" class="btn btn-danger btn-sm" id="nm-btn-clear-paras" hidden>Clear All</button>
+                      </div>
+                    </div>
+
+                    <div class="nm-para-list" id="nm-paragraph-list"></div>
+
+                    <div class="empty-state" id="nm-paragraphs-empty" hidden>
+                      <h3 id="nm-paragraphs-empty-title">No paragraphs imported yet</h3>
+                      <p id="nm-paragraphs-empty-desc">Import a chapter (.txt or .md) or paste text separated by blank lines to start assorting paragraphs into hierarchical notes.</p>
+                      <button type="button" class="btn btn-primary" id="nm-paragraphs-empty-import-btn">Import Chapter</button>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- Hierarchical Notes Tree View -->
+                <div id="nm-view-notes" hidden>
+                  <section class="nm-card">
+                    <div class="nm-card-header">
+                      <h3 class="nm-card-title">Hierarchical Notes</h3>
+                      <div class="nm-para-header-actions">
+                        <button type="button" class="btn btn-soft btn-sm" id="nm-btn-export-md">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                          </svg>
+                          <span>Export Markdown</span>
+                        </button>
+                        <button type="button" class="btn btn-sm" id="nm-btn-expand-all">Expand All</button>
+                        <button type="button" class="btn btn-sm" id="nm-btn-collapse-all">Collapse All</button>
+                      </div>
+                    </div>
+
+                    <div class="nm-notes-tree" id="nm-notes-tree"></div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         TAB 2: BYTES (History Bytes Explorer, Sorting & CRUD from Sutra)
+         =================================================================== -->
+    <div id="bytes-view" role="tabpanel" aria-labelledby="tab-bytes-btn" hidden>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow">Workspace 02 · Everyday History Bytes</p>
+            <h1>History isn't in the past—it's hiding in plain sight today.</h1>
+            <p class="hero-lead">
+              Short history bytes connecting everyday Indian culture, religion, language, food, clothing, and science back to the eras that shaped them.
+            </p>
+          </div>
+          <div class="hero-stats" id="bytes-hero-stats" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="controls-band" aria-label="Filter and sort history bytes">
+        <div class="container">
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="control-label">Time Period</span>
+              <span class="control-hint" id="bytes-period-summary">Explore across all four arcs of Indian history</span>
+            </div>
+            <div class="timeline-strip" id="bytes-period-filters" role="group" aria-label="Filter by time period"></div>
+          </div>
+
+          <div class="filter-rows">
+            <div class="control-block">
+              <div class="control-label-row">
+                <span class="control-label">Sub-Period</span>
+                <button type="button" class="text-btn" id="bytes-toggle-subperiods-btn" aria-expanded="false" hidden>Show all</button>
+              </div>
+              <div class="pill-row pill-row--subperiods" id="bytes-subperiod-filters" role="group" aria-label="Filter by sub-period"></div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Theme</span>
+              <div class="pill-row" id="bytes-theme-filters" role="group" aria-label="Filter by theme"></div>
+            </div>
+          </div>
+
+          <div class="status-bar" id="bytes-status-bar">
+            <p class="results-count" id="bytes-results-count" aria-live="polite">Loading bytes…</p>
+            <div class="active-chips" id="bytes-active-chips"></div>
+            <div class="status-bar-right">
+              <label class="sort-control" for="bytes-sort-select">
+                <span class="sort-label">Sort</span>
+                <select id="bytes-sort-select" class="sort-select" aria-label="Sort and group history bytes">
+                  <option value="era">Chronological (Era)</option>
+                  <option value="theme">Group by Theme</option>
+                  <option value="alpha-asc">Question (A → Z)</option>
+                  <option value="alpha-desc">Question (Z → A)</option>
+                </select>
+              </label>
+              <button type="button" class="btn-clear" id="bytes-clear-filters-btn" hidden>Reset filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="archive-section" aria-label="History bytes collection">
+        <div class="container">
+          <div class="byte-grid" id="bytes-grid"></div>
+
+          <div class="empty-state" id="bytes-empty-state" hidden>
+            <h3>No matching threads found</h3>
+            <p>Try clearing one of your period, sub-period, or theme filters—or search with a broader keyword.</p>
+            <button type="button" class="btn btn-soft" id="bytes-empty-reset-btn">Show all bytes</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>OurStory</strong> · Hierarchical chapter notes &amp; everyday history bytes.
+      </div>
+      <div class="footer-meta">
+        <span>Notes DB in <code>data/ourstory.db</code> · Bytes in <code>data/bytes.json</code></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: Byte Focus Reader
+       ===================================================================== -->
+  <div class="modal-backdrop" id="byte-reader-backdrop" hidden>
+    <article
+      class="modal-dialog modal-dialog--lg"
+      id="byte-reader-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="byte-reader-hook"
+      tabindex="-1"
+    >
+      <div class="modal-topbar">
+        <div class="reader-nav-group">
+          <button type="button" class="icon-btn" id="byte-reader-prev" title="Previous byte (Left arrow)" aria-label="Previous byte">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="byte-reader-next" title="Next byte (Right arrow)" aria-label="Next byte">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+          <span class="reader-position" id="byte-reader-position"></span>
+        </div>
+
+        <div class="reader-actions">
+          <button type="button" class="btn-copy" id="byte-reader-copy-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span>Share link</span>
+          </button>
+          <button type="button" class="icon-btn" id="byte-reader-edit" title="Edit or re-sort byte" aria-label="Edit byte">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="byte-reader-delete" title="Delete byte" aria-label="Delete byte">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /><path d="M10 11v6" /><path d="M14 11v6" /><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" /></svg>
+          </button>
+          <button type="button" class="icon-btn" id="byte-reader-close" title="Close (Esc)" aria-label="Close byte reader">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reader-scroll" id="byte-reader-scroll">
+        <div class="reader-body">
+          <p class="reader-date" id="byte-reader-date"></p>
+          <h2 class="reader-hook" id="byte-reader-hook"></h2>
+          <p class="reader-short-byte" id="byte-reader-explanation"></p>
+          <div class="reader-tags" id="byte-reader-tags" aria-label="Byte categories"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: Add / Edit History Byte
+       ===================================================================== -->
+  <div class="modal-backdrop" id="byte-editor-backdrop" hidden>
+    <div
+      class="modal-dialog modal-dialog--lg"
+      id="byte-editor-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="byte-editor-heading"
+    >
+      <div class="modal-topbar">
+        <h2 class="modal-title" id="byte-editor-heading">Add History Byte</h2>
+        <button type="button" class="icon-btn" id="byte-editor-close" title="Close (Esc)" aria-label="Close byte editor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="byte-question-input">Question / Hook</label>
+          <input
+            type="text"
+            id="byte-question-input"
+            class="form-input"
+            maxlength="300"
+            placeholder="e.g. Why do Indian railways run on broad gauge?"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="byte-explanation-input">Short Plain-Text Explanation</label>
+          <textarea
+            id="byte-explanation-input"
+            class="form-textarea"
+            rows="6"
+            placeholder="Write a crisp plain-text explanation connecting today back to its historical roots..."
+          ></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Time Period</span>
+          <div class="modal-choice-row" id="byte-period-picker" role="group" aria-label="Select time period"></div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="byte-subperiod-input">Sub-Period</label>
+            <input
+              type="text"
+              id="byte-subperiod-input"
+              class="form-input"
+              list="byte-subperiod-datalist"
+              maxlength="80"
+              placeholder="e.g. Vedic, Maurya, Mughal Empire..."
+            />
+            <datalist id="byte-subperiod-datalist"></datalist>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="byte-theme-input">Theme</label>
+            <input
+              type="text"
+              id="byte-theme-input"
+              class="form-input"
+              list="byte-theme-datalist"
+              maxlength="80"
+              placeholder="e.g. Culture, Science, Food..."
+            />
+            <datalist id="byte-theme-datalist"></datalist>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="byte-date-input">Date Label <span class="field-optional">(optional)</span></label>
+          <input
+            type="text"
+            id="byte-date-input"
+            class="form-input"
+            maxlength="80"
+            placeholder="e.g. ~1500 – 500 BCE"
+          />
+        </div>
+
+        <p class="form-error" id="byte-editor-error" role="alert" hidden></p>
+      </div>
+
+      <div class="modal-footer">
+        <span class="shortcut-hint">Cmd/Ctrl + Enter to save</span>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-clear" id="byte-editor-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="byte-editor-save">Save Byte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: NoteMaker Tag Options & Status Color Accent
+       ===================================================================== -->
+  <div class="modal-backdrop" id="nm-tag-modal-backdrop" hidden>
+    <div
+      class="modal-dialog modal-dialog--sm"
+      id="nm-tag-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="nm-tag-modal-title"
+    >
+      <div class="modal-topbar">
+        <h2 class="modal-title" id="nm-tag-modal-title">Tag Options</h2>
+        <button type="button" class="icon-btn" id="nm-tag-modal-close" title="Close (Esc)" aria-label="Close tag options">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="nm-tag-actions-stack">
+          <button type="button" class="btn" id="nm-tag-add-sub">Add Sub-tag</button>
+          <button type="button" class="btn" id="nm-tag-rename">Rename Tag</button>
+          <button type="button" class="btn btn-danger" id="nm-tag-delete">Delete Tag</button>
+        </div>
+
+        <div class="nm-color-section">
+          <span class="field-label">Status Color Accent</span>
+          <div class="nm-color-palette" id="nm-tag-color-palette">
+            <button type="button" class="nm-color-swatch nm-color-swatch--none" data-tag-color="" title="None" aria-label="No color">×</button>
+            <button type="button" class="nm-color-swatch nm-color-swatch--green" data-tag-color="green" title="Processed" aria-label="Green (Processed)"></button>
+            <button type="button" class="nm-color-swatch nm-color-swatch--blue" data-tag-color="blue" title="In Progress" aria-label="Blue (In Progress)"></button>
+            <button type="button" class="nm-color-swatch nm-color-swatch--purple" data-tag-color="purple" title="Reviewed" aria-label="Purple (Reviewed)"></button>
+            <button type="button" class="nm-color-swatch nm-color-swatch--amber" data-tag-color="amber" title="Needs Review" aria-label="Amber (Needs Review)"></button>
+            <button type="button" class="nm-color-swatch nm-color-swatch--red" data-tag-color="red" title="Important" aria-label="Red (Important)"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer modal-footer--end">
+        <button type="button" class="btn-clear" id="nm-tag-modal-cancel">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: NoteMaker Chapter Import (File Upload or Paste)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="nm-import-backdrop" hidden>
+    <div
+      class="modal-dialog modal-dialog--lg"
+      id="nm-import-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="nm-import-heading"
+    >
+      <div class="modal-topbar">
+        <h2 class="modal-title" id="nm-import-heading">Import Chapter Paragraphs</h2>
+        <button type="button" class="icon-btn" id="nm-import-close" title="Close (Esc)" aria-label="Close import modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="file" id="nm-import-file-input" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden />
+        <label class="nm-import-dropzone" id="nm-import-dropzone" for="nm-import-file-input">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Choose a <strong>.txt</strong> or <strong>.md</strong> chapter file to split into paragraphs</span>
+          <span class="nm-import-file-name" id="nm-import-file-name"></span>
+        </label>
+
+        <div class="nm-import-divider">or paste chapter text</div>
+
+        <div class="field-group">
+          <label class="field-label" for="nm-import-textarea">Chapter Text (blank lines separate paragraphs; # headings skipped)</label>
+          <textarea
+            id="nm-import-textarea"
+            class="form-textarea"
+            rows="8"
+            placeholder="Paste chapter paragraphs separated by blank lines..."
+          ></textarea>
+        </div>
+
+        <p class="form-error" id="nm-import-error" role="alert" hidden></p>
+      </div>
+
+      <div class="modal-footer">
+        <span class="shortcut-hint">Cmd/Ctrl + Enter to import</span>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-clear" id="nm-import-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="nm-import-submit">Extract Paragraphs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: Shared Prompt / Confirm / Alert / Select Dialog
+       ===================================================================== -->
+  <div class="modal-backdrop" id="shared-dialog-backdrop" hidden>
+    <div
+      class="modal-dialog"
+      id="shared-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shared-dialog-title"
+    >
+      <div class="modal-topbar">
+        <h2 class="modal-title" id="shared-dialog-title">Dialog</h2>
+        <button type="button" class="icon-btn" id="shared-dialog-close" title="Close (Esc)" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-message" id="shared-dialog-message"></p>
+
+        <div class="field-group" id="shared-dialog-field1-wrap" hidden>
+          <label class="field-label" id="shared-dialog-label1" for="shared-dialog-input1">Value</label>
+          <input type="text" id="shared-dialog-input1" class="form-input" />
+          <textarea id="shared-dialog-textarea1" class="form-textarea" rows="5" hidden></textarea>
+        </div>
+
+        <div class="field-group" id="shared-dialog-field2-wrap" hidden>
+          <label class="field-label" id="shared-dialog-label2" for="shared-dialog-input2">Optional</label>
+          <input type="text" id="shared-dialog-input2" class="form-input" />
+        </div>
+
+        <div class="field-group" id="shared-dialog-select-wrap" hidden>
+          <label class="field-label" id="shared-dialog-select-label" for="shared-dialog-select">Destination</label>
+          <select id="shared-dialog-select" class="form-select"></select>
+        </div>
+      </div>
+
+      <div class="modal-footer modal-footer--end">
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-clear" id="shared-dialog-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="shared-dialog-ok">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

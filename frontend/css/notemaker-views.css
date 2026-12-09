@@ -1,0 +1,380 @@
+/* ==========================================================================
+   OurStory — NoteMaker Paragraphs, Tag Dropdowns, Focus View & Modals
+   ========================================================================== */
+
+.nm-para-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.nm-para-card {
+  position: relative;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.2rem 1.15rem;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.nm-para-card:hover {
+  border-color: var(--border-medium);
+  background: var(--bg-surface-hover);
+}
+
+.nm-para-card.is-tagged {
+  border-color: rgba(212, 154, 82, 0.26);
+  border-left: 3.5px solid var(--accent-gold);
+  background: rgba(212, 154, 82, 0.045);
+}
+
+.nm-para-card.is-dropdown-open {
+  z-index: 40;
+}
+
+.nm-para-card.is-bookmark-pulse {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(212, 154, 82, 0.26);
+}
+
+.nm-para-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.72rem;
+  flex-wrap: wrap;
+}
+
+.nm-para-top-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.nm-para-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.55rem;
+  padding: 0 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent-gold-text);
+}
+
+.nm-para-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.nm-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-gold);
+  color: #12100e;
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.nm-para-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nm-bookmark-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  color: var(--accent-gold);
+}
+
+.nm-para-text {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.68;
+  max-width: 78ch;
+  cursor: pointer;
+  white-space: pre-wrap;
+}
+
+/* Custom Dropdowns (Tag Multi-Select & Paragraph Settings) */
+.nm-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nm-dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  width: 245px;
+  max-height: 300px;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-dropdown);
+  padding: 0.5rem;
+  z-index: 50;
+}
+
+.nm-dropdown-menu.is-open {
+  display: block;
+}
+
+.nm-dropdown-search {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  margin-bottom: 0.42rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+}
+
+.nm-dropdown-search:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.nm-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.42rem 0.55rem;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.79rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.nm-dropdown-item:hover {
+  background: rgba(236, 224, 205, 0.07);
+}
+
+.nm-dropdown-item input[type="checkbox"] {
+  accent-color: var(--accent-gold);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.nm-dropdown-item--danger {
+  color: #f08888;
+}
+
+.nm-dropdown-empty {
+  padding: 0.55rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Focus Paragraph View */
+.nm-focus-card {
+  padding: 1.5rem 1.8rem 2rem;
+}
+
+.nm-focus-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nm-focus-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nm-focus-pos {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-gold-text);
+  background: var(--accent-gold-soft);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-pill);
+  padding: 0.22rem 0.7rem;
+}
+
+.nm-focus-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.nm-focus-body {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.nm-focus-text {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  color: var(--text-primary);
+  max-width: 72ch;
+  white-space: pre-wrap;
+}
+
+.nm-focus-hint {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+
+/* Tag Options Color Swatches */
+.nm-tag-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nm-tag-actions-stack .btn {
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.nm-color-section {
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nm-color-palette {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+}
+
+.nm-color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nm-color-swatch:hover {
+  transform: scale(1.12);
+}
+
+.nm-color-swatch.is-active {
+  border-color: var(--text-primary);
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--bg-surface);
+}
+
+.nm-color-swatch--none {
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.nm-color-swatch--green { background: var(--status-green); }
+.nm-color-swatch--blue { background: var(--status-blue); }
+.nm-color-swatch--purple { background: var(--status-purple); }
+.nm-color-swatch--amber { background: var(--status-amber); }
+.nm-color-swatch--red { background: var(--status-red); }
+
+/* Chapter Import Modal */
+.nm-import-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  border: 1.5px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  background: var(--bg-inset);
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nm-import-dropzone:hover {
+  border-color: var(--accent-gold);
+  background: rgba(212, 154, 82, 0.06);
+}
+
+.nm-import-file-name {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-gold-text);
+}
+
+.nm-import-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.nm-import-divider::before,
+.nm-import-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.nm-header-para-search {
+  max-width: 240px;
+}
+
+.nm-para-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
