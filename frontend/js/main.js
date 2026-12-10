@@ -1,7 +1,8 @@
 /**
  * OurStory — Unified App Shell Entry Point
- * Coordinates the two primary workspaces (NoteMaker & Bytes),
- * hash routing (#notemaker, #bytes, #byte/<id>), and global keyboard shortcuts.
+ * Coordinates the three primary workspaces (NoteMaker, Bytes, Scripts),
+ * hash routing (#notemaker, #bytes, #byte/<id>, #scripts, #script/<id>),
+ * and global keyboard shortcuts.
  */
 
 import {
@@ -19,46 +20,62 @@ import {
   initNoteMakerModule,
   showExplorerHome,
 } from "./notemaker/index.js";
+import {
+  focusScriptsSearch,
+  handleScriptsKeydown,
+  initScriptsModule,
+  openScriptFromHash,
+  showScriptsLibrary,
+} from "./scripts/index.js";
 import { isSharedDialogOpen } from "./shared/modals.js";
 
 const shellEls = {
   brandReset: document.getElementById("brand-reset"),
   tabNoteMakerBtn: document.getElementById("tab-notemaker-btn"),
   tabBytesBtn: document.getElementById("tab-bytes-btn"),
+  tabScriptsBtn: document.getElementById("tab-scripts-btn"),
   nmHeaderActions: document.getElementById("nm-header-actions"),
   bytesHeaderActions: document.getElementById("bytes-header-actions"),
+  scriptsHeaderActions: document.getElementById("scripts-header-actions"),
   noteMakerView: document.getElementById("notemaker-view"),
   bytesView: document.getElementById("bytes-view"),
+  scriptsView: document.getElementById("scripts-view"),
 };
 
-let activeTab = "notemaker"; // "notemaker" | "bytes"
+let activeTab = "notemaker"; // "notemaker" | "bytes" | "scripts"
 
 function setActiveTab(tab, updateHash = true) {
-  activeTab = tab === "bytes" ? "bytes" : "notemaker";
+  activeTab =
+    tab === "bytes" ? "bytes" : tab === "scripts" ? "scripts" : "notemaker";
+
+  const isNM = activeTab === "notemaker";
   const isBytes = activeTab === "bytes";
+  const isScripts = activeTab === "scripts";
 
-  shellEls.noteMakerView.hidden = isBytes;
+  shellEls.noteMakerView.hidden = !isNM;
   shellEls.bytesView.hidden = !isBytes;
-  shellEls.nmHeaderActions.hidden = isBytes;
-  shellEls.bytesHeaderActions.hidden = !isBytes;
+  shellEls.scriptsView.hidden = !isScripts;
 
-  shellEls.tabNoteMakerBtn.classList.toggle("is-active", !isBytes);
-  shellEls.tabNoteMakerBtn.setAttribute("aria-selected", String(!isBytes));
+  shellEls.nmHeaderActions.hidden = !isNM;
+  shellEls.bytesHeaderActions.hidden = !isBytes;
+  shellEls.scriptsHeaderActions.hidden = !isScripts;
+
+  shellEls.tabNoteMakerBtn.classList.toggle("is-active", isNM);
+  shellEls.tabNoteMakerBtn.setAttribute("aria-selected", String(isNM));
   shellEls.tabBytesBtn.classList.toggle("is-active", isBytes);
   shellEls.tabBytesBtn.setAttribute("aria-selected", String(isBytes));
+  shellEls.tabScriptsBtn.classList.toggle("is-active", isScripts);
+  shellEls.tabScriptsBtn.setAttribute("aria-selected", String(isScripts));
 
-  if (isBytes) {
-    closeNoteMakerOverlays();
-    if (
-      updateHash &&
-      window.location.hash !== "#bytes" &&
-      !window.location.hash.startsWith("#byte/")
-    ) {
+  if (!isNM) closeNoteMakerOverlays();
+  if (!isBytes) closeBytesOverlays();
+
+  if (updateHash) {
+    if (isBytes && window.location.hash !== "#bytes" && !window.location.hash.startsWith("#byte/")) {
       history.pushState(null, "", "#bytes");
-    }
-  } else {
-    closeBytesOverlays();
-    if (updateHash && window.location.hash !== "#notemaker") {
+    } else if (isScripts && window.location.hash !== "#scripts" && !window.location.hash.startsWith("#script/")) {
+      history.pushState(null, "", "#scripts");
+    } else if (isNM && window.location.hash !== "#notemaker") {
       history.pushState(null, "", "#notemaker");
     }
   }
@@ -72,6 +89,7 @@ function setActiveTab(tab, updateHash = true) {
 
 function syncFromHash() {
   const hash = window.location.hash;
+
   const byteMatch = hash.match(/^#byte\/(.+)$/);
   if (byteMatch) {
     setActiveTab("bytes", false);
@@ -83,9 +101,22 @@ function syncFromHash() {
     return;
   }
 
+  const scriptMatch = hash.match(/^#script\/(\d+)$/);
+  if (scriptMatch) {
+    setActiveTab("scripts", false);
+    openScriptFromHash(scriptMatch[1]);
+    return;
+  }
+
   if (hash === "#bytes") {
     closeBytesOverlays();
     setActiveTab("bytes", false);
+    return;
+  }
+
+  if (hash === "#scripts") {
+    setActiveTab("scripts", false);
+    showScriptsLibrary(false);
     return;
   }
 
@@ -95,7 +126,11 @@ function syncFromHash() {
   }
 
   const savedTab = localStorage.getItem("ourstory_active_tab");
-  setActiveTab(savedTab === "bytes" ? "bytes" : "notemaker", false);
+  if (savedTab === "bytes" || savedTab === "scripts") {
+    setActiveTab(savedTab, false);
+  } else {
+    setActiveTab("notemaker", false);
+  }
 }
 
 function bindShellEvents() {
@@ -103,11 +138,14 @@ function bindShellEvents() {
     setActiveTab("notemaker")
   );
   shellEls.tabBytesBtn.addEventListener("click", () => setActiveTab("bytes"));
+  shellEls.tabScriptsBtn.addEventListener("click", () => setActiveTab("scripts"));
 
   shellEls.brandReset.addEventListener("click", (e) => {
     e.preventDefault();
     if (activeTab === "bytes") {
       resetBytesFilters();
+    } else if (activeTab === "scripts") {
+      showScriptsLibrary(true);
     } else {
       showExplorerHome(true);
     }
@@ -119,6 +157,8 @@ function bindShellEvents() {
 
     if (activeTab === "bytes") {
       if (handleBytesKeydown(e)) return;
+    } else if (activeTab === "scripts") {
+      if (handleScriptsKeydown(e)) return;
     } else if (handleNoteMakerKeydown(e)) {
       return;
     }
@@ -134,6 +174,8 @@ function bindShellEvents() {
       e.preventDefault();
       if (activeTab === "bytes") {
         focusBytesSearch();
+      } else if (activeTab === "scripts") {
+        focusScriptsSearch();
       } else {
         focusNoteMakerSearch();
       }
@@ -145,7 +187,11 @@ function bindShellEvents() {
 
 async function init() {
   bindShellEvents();
-  await Promise.all([initNoteMakerModule(), initBytesModule()]);
+  await Promise.all([
+    initNoteMakerModule(),
+    initBytesModule(),
+    initScriptsModule(),
+  ]);
   syncFromHash();
 }
 

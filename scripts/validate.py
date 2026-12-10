@@ -418,13 +418,57 @@ def validate_backend_and_apis(errors: list[str]) -> None:
                     tree = json.loads(raw_tree)
                     if code != 200 or len(tree) != 1 or len(tree[0]["paragraphs"]) != 1:
                         errors.append("GET /api/notes did not return expected hierarchical tree")
+
+            # Video Scripts SQLite API CRUD + 4-period validation checks
+            if req("POST", "/api/scripts", body=b'{"title":"Bad","period":"general"}', headers=local_json)[0] != 400:
+                errors.append("Scripts API allowed non-4-period value 'general'")
+            if req("POST", "/api/scripts", body=b'{"title":"Bad","period":"bogus"}', headers=local_json)[0] != 400:
+                errors.append("Scripts API allowed invalid period")
+            if req("POST", "/api/scripts", body=b'{"title":"Bad","status":"bogus"}', headers=local_json)[0] != 400:
+                errors.append("Scripts API allowed invalid status")
+
+            code, _, raw = req(
+                "POST",
+                "/api/scripts",
+                body=json.dumps({
+                    "title": "Indus Valley Cities",
+                    "episode_number": 1,
+                    "period": "ancient",
+                    "series": "Ancient India",
+                    "status": "draft",
+                    "date_span": "2500–1700 BCE",
+                    "summary": "Urban planning of Mohenjo-daro.",
+                    "content": "**Hook:**\nImagine walking into a planned brick city.",
+                }).encode("utf-8"),
+                headers=local_json,
+            )
+            if code != 201:
+                errors.append(f"POST /api/scripts failed with {code}")
+            else:
+                sid = json.loads(raw)["id"]
+                code, _, raw_list = req("GET", "/api/scripts")
+                if code != 200 or len(json.loads(raw_list)) != 1:
+                    errors.append("GET /api/scripts did not return created script")
+
+                code, _, raw_upd = req(
+                    "PUT",
+                    f"/api/scripts/{sid}",
+                    body=json.dumps({"status": "ready", "content": "**Hook:**\nUpdated script."}).encode("utf-8"),
+                    headers=local_json,
+                )
+                if code != 200 or json.loads(raw_upd)["status"] != "ready":
+                    errors.append(f"PUT /api/scripts/{sid} failed with {code}")
+
+                code, _, _ = req("DELETE", f"/api/scripts/{sid}", headers=local_mut)
+                if code != 200:
+                    errors.append(f"DELETE /api/scripts/{sid} failed with {code}")
     finally:
         database.set_database_path(orig_db)
         bytes_api.set_bytes_file(orig_bytes)
 
     print(
         f"[http]  {len(ok_paths)} assets=200 | {len(blocked_paths)} sensitive=404 | "
-        "CSRF/Host/size guards + Bytes CRUD + NoteMaker SQLite CRUD OK"
+        "CSRF/Host/size guards + Bytes CRUD + NoteMaker SQLite CRUD + Scripts CRUD OK"
     )
 
 

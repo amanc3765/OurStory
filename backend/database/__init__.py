@@ -156,3 +156,32 @@ def run_migrations() -> None:
         if "color" not in tag_cols:
             conn.execute("ALTER TABLE tags ADD COLUMN color TEXT")
             conn.commit()
+
+        # 7. Ensure scripts table exists (Video Scripts workspace)
+        scripts_tbl = conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='scripts'"
+        ).fetchone()
+        if scripts_tbl is None:
+            conn.execute(
+                """
+                CREATE TABLE scripts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    title TEXT NOT NULL,
+                    episode_number INTEGER,
+                    period TEXT NOT NULL DEFAULT 'ancient',
+                    series TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'draft',
+                    date_span TEXT NOT NULL DEFAULT '',
+                    summary TEXT NOT NULL DEFAULT '',
+                    content TEXT NOT NULL DEFAULT '',
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            conn.commit()
+        else:
+            conn.execute(
+                "UPDATE scripts SET period = 'ancient' WHERE period NOT IN ('ancient', 'medieval', 'modern', 'post-modern')"
+            )
+            conn.commit()

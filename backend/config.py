@@ -12,6 +12,7 @@ CHUNK_SIZE = 65_536
 
 # Request size limits
 MAX_API_BODY_BYTES = 262_144       # 256 KiB cap for standard JSON API payloads
+MAX_SCRIPT_BODY_BYTES = 524_288    # 512 KiB cap for long video script payloads
 MAX_IMPORT_BODY_BYTES = 2_097_152  # 2 MiB cap for chapter text import payloads
 
 # Text & field length limits
@@ -20,6 +21,10 @@ MAX_PARAGRAPH_LEN = 50_000
 MAX_BYTE_QUESTION_LEN = 300
 MAX_BYTE_EXPLANATION_LEN = 5_000
 MAX_BYTE_META_LEN = 80
+MAX_SCRIPT_TITLE_LEN = 240
+MAX_SCRIPT_META_LEN = 120
+MAX_SCRIPT_SUMMARY_LEN = 1_000
+MAX_SCRIPT_CONTENT_LEN = 200_000
 MAX_TAG_DEPTH = 4
 
 # Directory layout
@@ -33,6 +38,10 @@ SCHEMA_FILE = Path(__file__).resolve().parent / "database" / "schema.sql"
 
 # Allowed tag highlight colors (NoteMaker sidebar)
 ALLOWED_TAG_COLORS = frozenset({"green", "blue", "purple", "amber", "red"})
+
+# Allowed video script periods (4 historical parts) & workflow statuses
+ALLOWED_SCRIPT_PERIODS = frozenset({"ancient", "medieval", "modern", "post-modern"})
+ALLOWED_SCRIPT_STATUSES = frozenset({"idea", "outline", "draft", "ready", "filmed", "published"})
 
 # Allowed static asset MIME types (strict allow-list; never exposes .py, .db, .md, etc.)
 ALLOWED_MIME_TYPES: dict[str, str] = {

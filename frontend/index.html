@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/notemaker-layout.css" />
   <link rel="stylesheet" href="css/notemaker-tree.css" />
   <link rel="stylesheet" href="css/notemaker-views.css" />
+  <link rel="stylesheet" href="css/scripts.css" />
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -30,7 +31,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span class="brand-copy">
             <span class="brand-title">OurStory</span>
-            <span class="brand-subtitle">Indian History · Notes &amp; Bytes</span>
+            <span class="brand-subtitle">Notes · Bytes · Scripts</span>
           </span>
         </a>
 
@@ -56,6 +57,17 @@
           >
             <span>Bytes</span>
             <span class="tab-count" id="tab-bytes-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tab-scripts-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="scripts-view"
+          >
+            <span>Scripts</span>
+            <span class="tab-count" id="tab-scripts-count">0</span>
           </button>
         </nav>
       </div>
@@ -119,6 +131,45 @@
               <line x1="4" y1="4" x2="9" y2="9" />
             </svg>
             <span>Pull a Thread</span>
+          </button>
+        </div>
+
+        <!-- Scripts Header Actions -->
+        <div class="header-action-group" id="scripts-header-actions" hidden>
+          <div class="search-wrap" role="search">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="scripts-search-input"
+              class="search-input"
+              placeholder="Search scripts..."
+              aria-label="Search video scripts"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <input type="file" id="scripts-import-file" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple hidden />
+          <button type="button" class="btn btn-soft" id="scripts-import-btn" title="Import one or more .md or .txt script files">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Import .md</span>
+          </button>
+
+          <button type="button" class="btn btn-primary" id="scripts-add-btn" title="Create a new video script">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>New Script</span>
           </button>
         </div>
       </div>
@@ -467,15 +518,229 @@
         </div>
       </section>
     </div>
+
+    <!-- ===================================================================
+         TAB 3: SCRIPTS (Video Script Library & Dedicated Writing Studio)
+         =================================================================== -->
+    <div id="scripts-view" role="tabpanel" aria-labelledby="tab-scripts-btn" hidden>
+      <!-- Scripts Library View -->
+      <div id="scripts-library-view">
+        <section class="hero">
+          <div class="container hero-inner">
+            <div class="hero-text">
+              <p class="eyebrow">Workspace 03 · Video Scripts</p>
+              <h1>Every episode, drafted, tracked, and ready for the mic.</h1>
+              <p class="hero-lead">
+                Store a dedicated script for each video across series and historical eras, track production status from idea to published, and estimate spoken runtime live.
+              </p>
+            </div>
+            <div class="hero-stats" id="scripts-hero-stats" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="controls-band" aria-label="Filter and sort video scripts">
+          <div class="container">
+            <div class="control-block">
+              <div class="control-label-row">
+                <span class="control-label">Time Period (4 Parts)</span>
+                <span class="control-hint" id="scripts-period-summary">Organized across Ancient, Medieval, Modern, and Post-Modern India</span>
+              </div>
+              <div class="timeline-strip" id="scripts-period-filters" role="group" aria-label="Filter scripts by period"></div>
+            </div>
+
+            <div class="scripts-filter-bar">
+              <div class="pill-row" id="scripts-status-filters" role="group" aria-label="Filter scripts by status"></div>
+
+              <div class="scripts-filter-controls">
+                <label class="sort-control" for="scripts-series-select">
+                  <span class="sort-label">Series</span>
+                  <select id="scripts-series-select" class="sort-select" aria-label="Filter by video series">
+                    <option value="all">All Series</option>
+                  </select>
+                </label>
+
+                <label class="sort-control" for="scripts-sort-select">
+                  <span class="sort-label">Sort</span>
+                  <select id="scripts-sort-select" class="sort-select" aria-label="Sort video scripts">
+                    <option value="episode">Episode Order</option>
+                    <option value="updated">Recently Updated</option>
+                    <option value="title-asc">Title (A → Z)</option>
+                    <option value="words-desc">Longest First</option>
+                  </select>
+                </label>
+
+                <div class="scripts-layout-toggle" role="group" aria-label="Library view layout">
+                  <button type="button" class="scripts-layout-btn is-active" id="scripts-layout-cards" title="Card grid view" aria-label="Card grid view">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7" rx="1" />
+                      <rect x="14" y="3" width="7" height="7" rx="1" />
+                      <rect x="3" y="14" width="7" height="7" rx="1" />
+                      <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                  </button>
+                  <button type="button" class="scripts-layout-btn" id="scripts-layout-list" title="Compact list view" aria-label="Compact list view">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="8" y1="6" x2="21" y2="6" />
+                      <line x1="8" y1="12" x2="21" y2="12" />
+                      <line x1="8" y1="18" x2="21" y2="18" />
+                      <line x1="3" y1="6" x2="3.01" y2="6" />
+                      <line x1="3" y1="12" x2="3.01" y2="12" />
+                      <line x1="3" y1="18" x2="3.01" y2="18" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-bar">
+              <p class="results-count" id="scripts-results-count" aria-live="polite">Loading scripts…</p>
+              <div class="active-chips" id="scripts-active-chips"></div>
+              <button type="button" class="btn-clear" id="scripts-clear-filters-btn" hidden>Reset filters</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="archive-section" aria-label="Video scripts collection">
+          <div class="container">
+            <div id="scripts-list-container"></div>
+
+            <div class="empty-state" id="scripts-empty-state" hidden>
+              <h3 id="scripts-empty-title">No video scripts yet</h3>
+              <p id="scripts-empty-desc">Create your first video script or import existing .md script files.</p>
+              <button type="button" class="btn btn-primary" id="scripts-empty-btn">New Script</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Dedicated Script Editor Studio -->
+      <div id="scripts-editor-view" hidden>
+        <section class="script-studio">
+          <div class="container script-studio-wrap">
+            <div class="script-studio-banner" id="script-studio-banner">
+              <div class="script-studio-left">
+                <button type="button" class="btn btn-icon" id="script-btn-back" title="Back to Scripts Library" aria-label="Back to Scripts Library">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                </button>
+                <input
+                  type="text"
+                  id="script-title-input"
+                  class="script-title-input"
+                  maxlength="240"
+                  placeholder="Untitled Video Script..."
+                  aria-label="Video script title"
+                />
+                <span class="script-save-status" id="script-save-status">Saved</span>
+              </div>
+
+              <div class="script-studio-right">
+                <div class="nm-segmented" role="group" aria-label="Editor layout mode">
+                  <button type="button" class="nm-seg-btn" id="script-mode-write">Write</button>
+                  <button type="button" class="nm-seg-btn is-active" id="script-mode-split">Split</button>
+                  <button type="button" class="nm-seg-btn" id="script-mode-preview">Preview</button>
+                </div>
+
+                <button type="button" class="btn btn-sm" id="script-btn-copy" title="Copy full script text">Copy</button>
+                <button type="button" class="btn btn-sm" id="script-btn-export" title="Download as Markdown (.md)">Export .md</button>
+                <button type="button" class="btn btn-sm" id="script-btn-duplicate" title="Duplicate this script">Duplicate</button>
+                <button type="button" class="btn btn-danger btn-sm" id="script-btn-delete" title="Delete this script">Delete</button>
+                <button type="button" class="btn btn-primary btn-sm" id="script-btn-save" title="Save script (Cmd/Ctrl + S)">Save</button>
+              </div>
+            </div>
+
+            <div class="script-meta-card">
+              <div class="script-meta-grid">
+                <div class="field-group">
+                  <label class="field-label" for="script-episode-input">Episode #</label>
+                  <input type="number" id="script-episode-input" class="form-input" min="0" max="100000" placeholder="1" />
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="script-period-select">Period</label>
+                  <select id="script-period-select" class="form-select">
+                    <option value="ancient">Ancient</option>
+                    <option value="medieval">Medieval</option>
+                    <option value="modern">Modern</option>
+                    <option value="post-modern">Post-Modern</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="script-series-input">Series / Playlist</label>
+                  <input type="text" id="script-series-input" class="form-input" list="script-series-datalist" maxlength="120" placeholder="e.g. Post-Independence India" />
+                  <datalist id="script-series-datalist"></datalist>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="script-status-select">Status</label>
+                  <select id="script-status-select" class="form-select">
+                    <option value="idea">Idea</option>
+                    <option value="outline">Outline</option>
+                    <option value="draft">Draft</option>
+                    <option value="ready">Ready</option>
+                    <option value="filmed">Filmed</option>
+                    <option value="published">Published</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="script-datespan-input">Date Span</label>
+                  <input type="text" id="script-datespan-input" class="form-input" maxlength="120" placeholder="e.g. 1946–1948" />
+                </div>
+
+                <div class="script-metrics-pill" id="script-live-metrics">0 words · ~0 min</div>
+              </div>
+
+              <div class="script-summary-row">
+                <label class="field-label" for="script-summary-input">Logline / Hook Summary <span class="field-optional">(shown in script library)</span></label>
+                <input type="text" id="script-summary-input" class="form-input" maxlength="1000" placeholder="One-line pitch or opening hook summary for quick scanning..." />
+              </div>
+            </div>
+
+            <div class="script-workspace-card">
+              <div class="script-editor-toolbar" id="script-editor-toolbar">
+                <div class="script-section-chips" id="script-section-chips">
+                  <span class="script-section-label">Insert Beat</span>
+                  <button type="button" class="script-chip-btn" data-insert-section="Hook">+ Hook</button>
+                  <button type="button" class="script-chip-btn" data-insert-section="Context">+ Context</button>
+                  <button type="button" class="script-chip-btn" data-insert-section="Story">+ Story</button>
+                  <button type="button" class="script-chip-btn" data-insert-section="Turning Point">+ Turning Point</button>
+                  <button type="button" class="script-chip-btn" data-insert-section="Conclusion">+ Conclusion</button>
+                </div>
+                <span class="shortcut-hint">Cmd/Ctrl + S to save · Spoken estimate ~140 wpm</span>
+              </div>
+
+              <div class="script-panes script-panes--split" id="script-panes">
+                <div class="script-write-pane" id="script-write-pane">
+                  <textarea
+                    id="script-content-input"
+                    class="script-textarea"
+                    placeholder="Write your full video script here. Use **Hook:**, **Context:**, **Story:**, **Turning Point:**, and **Conclusion:** sections or standard Markdown headings..."
+                    aria-label="Video script content"
+                  ></textarea>
+                </div>
+
+                <div class="script-preview-pane" id="script-preview-pane">
+                  <div class="script-preview-body" id="script-preview-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>OurStory</strong> · Hierarchical chapter notes &amp; everyday history bytes.
+        <strong>OurStory</strong> · Hierarchical chapter notes, history bytes &amp; video scripts.
       </div>
       <div class="footer-meta">
-        <span>Notes DB in <code>data/ourstory.db</code> · Bytes in <code>data/bytes.json</code></span>
+        <span>Notes &amp; Scripts in <code>data/ourstory.db</code> · Bytes in <code>data/bytes.json</code></span>
       </div>
     </div>
   </footer>
