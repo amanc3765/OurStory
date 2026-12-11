@@ -7,6 +7,9 @@ export const nmState = {
   projects: [],
   paragraphs: [],
   tags: [],
+  notesTree: [],
+  ideas: [],
+  ideasCollapsed: false,
   currentFolderId: null,
   currentProjectId: null,
   activeView: "paragraphs", // "paragraphs" | "notes" | "focus"

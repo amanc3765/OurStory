@@ -30,6 +30,7 @@ OurStory/
 │       ├── paragraphs.py          # /api/paragraphs (+ reorder & extract_content)
 │       ├── tags.py                # /api/tags (+ depth-4 / cycle checks & paragraph tagging)
 │       ├── notes.py               # /api/notes (hierarchical tree builder)
+│       ├── ideas.py               # /api/ideas (script ideas linked to tree tags/paragraphs)
 │       └── scripts_api.py         # /api/scripts (video scripts CRUD)
 ├── data/
 │   ├── bytes.json                 # History bytes dataset & period/sub-period/theme metadata

@@ -417,7 +417,25 @@
                 </div>
 
                 <!-- Hierarchical Notes Tree View -->
-                <div id="nm-view-notes" hidden>
+                <div id="nm-view-notes" class="nm-notes-stack" hidden>
+                  <!-- Collected Video Script Ideas (Above Hierarchical Notes) -->
+                  <section class="nm-card nm-ideas-card" id="nm-ideas-card" aria-label="Collected script ideas">
+                    <div class="nm-card-header nm-ideas-header">
+                      <div class="nm-ideas-title-group">
+                        <h3 class="nm-card-title">Script Ideas</h3>
+                        <span class="nm-ideas-count-pill" id="nm-ideas-count">0 ideas</span>
+                      </div>
+                      <button type="button" class="btn btn-sm" id="nm-ideas-toggle-btn" aria-expanded="true">Hide</button>
+                    </div>
+
+                    <div id="nm-ideas-body">
+                      <p class="nm-ideas-empty" id="nm-ideas-empty">
+                        Click <strong>+ Add Idea</strong> on any tag, sub-tag, or paragraph below to capture points for your video script.
+                      </p>
+                      <ul class="nm-ideas-list" id="nm-ideas-list" hidden></ul>
+                    </div>
+                  </section>
+
                   <section class="nm-card">
                     <div class="nm-card-header">
                       <h3 class="nm-card-title">Hierarchical Notes</h3>

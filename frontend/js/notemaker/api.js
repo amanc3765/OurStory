@@ -121,3 +121,32 @@ export function fetchNotesTree() {
     `/api/notes?project_id=${encodeURIComponent(nmState.currentProjectId)}`
   );
 }
+
+export async function fetchIdeas() {
+  if (!nmState.currentProjectId) {
+    nmState.ideas = [];
+    return [];
+  }
+  nmState.ideas = await apiGet(
+    `/api/ideas?project_id=${encodeURIComponent(nmState.currentProjectId)}`
+  );
+  return nmState.ideas;
+}
+
+export function createIdea({ nodeType, tagId = null, paragraphId = null, ideaText }) {
+  return apiPost("/api/ideas", {
+    project_id: nmState.currentProjectId,
+    node_type: nodeType,
+    tag_id: tagId,
+    paragraph_id: paragraphId,
+    idea_text: ideaText,
+  });
+}
+
+export function updateIdea(ideaId, ideaText) {
+  return apiPut(`/api/ideas/${ideaId}`, { idea_text: ideaText });
+}
+
+export function deleteIdea(ideaId) {
+  return apiDelete(`/api/ideas/${ideaId}`);
+}

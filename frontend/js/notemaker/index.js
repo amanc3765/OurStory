@@ -22,6 +22,7 @@ import {
 import {
   exportNotesToMarkdown,
   highlightTagInNotesTree,
+  renderIdeasPanel,
   renderNotesTree,
   toggleAllTreeNodes,
 } from "./notesTree.js";
@@ -100,6 +101,12 @@ function queryElements() {
     paragraphsEmptyImportBtn: document.getElementById("nm-paragraphs-empty-import-btn"),
 
     viewNotes: document.getElementById("nm-view-notes"),
+    ideasCard: document.getElementById("nm-ideas-card"),
+    ideasCount: document.getElementById("nm-ideas-count"),
+    ideasToggleBtn: document.getElementById("nm-ideas-toggle-btn"),
+    ideasBody: document.getElementById("nm-ideas-body"),
+    ideasEmpty: document.getElementById("nm-ideas-empty"),
+    ideasList: document.getElementById("nm-ideas-list"),
     exportMdBtn: document.getElementById("nm-btn-export-md"),
     expandAllBtn: document.getElementById("nm-btn-expand-all"),
     collapseAllBtn: document.getElementById("nm-btn-collapse-all"),
@@ -133,6 +140,16 @@ function getParagraphHooks() {
   };
 }
 
+function getNotesTreeCallbacks() {
+  return {
+    onOpenFocus: (idx) => openFocusView(idx, els, switchWorkspaceView),
+    onIdeasChanged: async () => {
+      await api.fetchIdeas();
+      renderNotesTree(nmState.notesTree, els, getNotesTreeCallbacks());
+    },
+  };
+}
+
 function getTagHooks() {
   return {
     onJumpToTag: async (tagId) => {
@@ -145,10 +162,8 @@ function getTagHooks() {
       } else if (nmState.activeView === "focus") {
         renderFocusParagraph(els);
       } else if (nmState.activeView === "notes") {
-        const tree = await api.fetchNotesTree();
-        renderNotesTree(tree, els, (idx) =>
-          openFocusView(idx, els, switchWorkspaceView)
-        );
+        const [tree] = await Promise.all([api.fetchNotesTree(), api.fetchIdeas()]);
+        renderNotesTree(tree, els, getNotesTreeCallbacks());
       }
     },
   };
@@ -172,10 +187,8 @@ async function switchWorkspaceView(view) {
     renderParagraphs(els, getParagraphHooks());
   } else if (view === "notes") {
     nmState.previousView = "notes";
-    const tree = await api.fetchNotesTree();
-    renderNotesTree(tree, els, (idx) =>
-      openFocusView(idx, els, switchWorkspaceView)
-    );
+    const [tree] = await Promise.all([api.fetchNotesTree(), api.fetchIdeas()]);
+    renderNotesTree(tree, els, getNotesTreeCallbacks());
   }
 
   try {
@@ -187,6 +200,9 @@ async function switchWorkspaceView(view) {
 
 async function openProject(projectId, initialView = "paragraphs") {
   nmState.currentProjectId = projectId;
+  nmState.ideas = [];
+  nmState.notesTree = [];
+  nmState.ideasCollapsed = false;
   nmState.searchQuery = "";
   nmState.showOnlyUntagged = false;
   els.searchInput.value = "";
@@ -302,6 +318,10 @@ function bindEvents() {
   els.exportMdBtn.addEventListener("click", exportNotesToMarkdown);
   els.expandAllBtn.addEventListener("click", () => toggleAllTreeNodes(els, false));
   els.collapseAllBtn.addEventListener("click", () => toggleAllTreeNodes(els, true));
+  els.ideasToggleBtn.addEventListener("click", () => {
+    nmState.ideasCollapsed = !nmState.ideasCollapsed;
+    renderIdeasPanel(els, getNotesTreeCallbacks().onIdeasChanged);
+  });
 
   els.searchInput.addEventListener("input", (e) => {
     nmState.searchQuery = e.target.value;

@@ -25,6 +25,7 @@ MAX_SCRIPT_TITLE_LEN = 240
 MAX_SCRIPT_META_LEN = 120
 MAX_SCRIPT_SUMMARY_LEN = 1_000
 MAX_SCRIPT_CONTENT_LEN = 200_000
+MAX_IDEA_TEXT_LEN = 5_000
 MAX_TAG_DEPTH = 4
 
 # Directory layout
@@ -42,6 +43,7 @@ ALLOWED_TAG_COLORS = frozenset({"green", "blue", "purple", "amber", "red"})
 # Allowed video script periods (4 historical parts) & workflow statuses
 ALLOWED_SCRIPT_PERIODS = frozenset({"ancient", "medieval", "modern", "post-modern"})
 ALLOWED_SCRIPT_STATUSES = frozenset({"idea", "outline", "draft", "ready", "filmed", "published"})
+ALLOWED_IDEA_NODE_TYPES = frozenset({"tag", "paragraph"})
 
 # Allowed static asset MIME types (strict allow-list; never exposes .py, .db, .md, etc.)
 ALLOWED_MIME_TYPES: dict[str, str] = {

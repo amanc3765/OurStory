@@ -419,6 +419,64 @@ def validate_backend_and_apis(errors: list[str]) -> None:
                     if code != 200 or len(tree) != 1 or len(tree[0]["paragraphs"]) != 1:
                         errors.append("GET /api/notes did not return expected hierarchical tree")
 
+                    # NoteMaker Tree Ideas CRUD + validation + node enrichment checks
+                    if req("POST", "/api/ideas", body=json.dumps({"project_id": proj_id, "node_type": "bogus", "idea_text": "x"}).encode(), headers=local_json)[0] != 400:
+                        errors.append("Ideas API allowed invalid node_type")
+                    if req("POST", "/api/ideas", body=json.dumps({"project_id": proj_id, "node_type": "tag", "tag_id": 999999, "idea_text": "x"}).encode(), headers=local_json)[0] != 404:
+                        errors.append("Ideas API allowed non-existent tag_id")
+
+                    code, _, raw_tag_idea = req(
+                        "POST",
+                        "/api/ideas",
+                        body=json.dumps({
+                            "project_id": proj_id,
+                            "node_type": "tag",
+                            "tag_id": tag_ids[3],
+                            "idea_text": "Highlight deep sub-tag angle in video script",
+                        }).encode("utf-8"),
+                        headers=local_json,
+                    )
+                    if code != 201:
+                        errors.append(f"POST /api/ideas (tag) failed with {code}")
+                    else:
+                        tag_idea = json.loads(raw_tag_idea)
+                        if "Level 1" not in str(tag_idea.get("tag_path", "")) or "Level 4" not in str(tag_idea.get("tag_path", "")):
+                            errors.append("Tag idea missing enriched hierarchical tag_path")
+
+                        code, _, raw_para_idea = req(
+                            "POST",
+                            "/api/ideas",
+                            body=json.dumps({
+                                "project_id": proj_id,
+                                "node_type": "paragraph",
+                                "paragraph_id": p1,
+                                "idea_text": "Quote Rigveda excerpt as opening hook",
+                            }).encode("utf-8"),
+                            headers=local_json,
+                        )
+                        if code != 201:
+                            errors.append(f"POST /api/ideas (paragraph) failed with {code}")
+                        else:
+                            para_idea = json.loads(raw_para_idea)
+                            if para_idea.get("paragraph_id") != p1 or not para_idea.get("paragraph_number"):
+                                errors.append("Paragraph idea missing enriched paragraph_number")
+
+                            code, _, raw_list = req("GET", f"/api/ideas?project_id={proj_id}")
+                            if code != 200 or len(json.loads(raw_list)) != 2:
+                                errors.append("GET /api/ideas did not return both created ideas")
+
+                            code, _, raw_upd = req(
+                                "PUT",
+                                f"/api/ideas/{para_idea['id']}",
+                                body=json.dumps({"idea_text": "Updated hook quote"}).encode("utf-8"),
+                                headers=local_json,
+                            )
+                            if code != 200 or json.loads(raw_upd)["idea_text"] != "Updated hook quote":
+                                errors.append("PUT /api/ideas/<id> failed")
+
+                            if req("DELETE", f"/api/ideas/{tag_idea['id']}", headers=local_mut)[0] != 200:
+                                errors.append("DELETE /api/ideas/<id> failed")
+
             # Video Scripts SQLite API CRUD + 4-period validation checks
             if req("POST", "/api/scripts", body=b'{"title":"Bad","period":"general"}', headers=local_json)[0] != 400:
                 errors.append("Scripts API allowed non-4-period value 'general'")
@@ -468,7 +526,7 @@ def validate_backend_and_apis(errors: list[str]) -> None:
 
     print(
         f"[http]  {len(ok_paths)} assets=200 | {len(blocked_paths)} sensitive=404 | "
-        "CSRF/Host/size guards + Bytes CRUD + NoteMaker SQLite CRUD + Scripts CRUD OK"
+        "CSRF/Host/size guards + Bytes + NoteMaker + Ideas + Scripts CRUD OK"
     )
 
 
